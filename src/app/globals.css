@@ -1,0 +1,1179 @@
+:root {
+  --primary: #1A3C34;
+  --secondary: #D4AF37;
+  --text: #2D3436;
+  --text-light: #636E72;
+  --bg-light: #F9F9F9;
+  --white: #FFFFFF;
+  --glass: rgba(255, 255, 255, 0.1);
+  --glass-border: rgba(255, 255, 255, 0.2);
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text);
+  background-color: var(--white);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3 {
+  font-family: 'Playfair Display', serif;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 1.2rem 0;
+  z-index: 1000;
+  background: var(--primary);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar-home {
+  background: transparent;
+  padding: 1.2rem 0;
+}
+
+.navbar.scrolled {
+  background: rgba(26, 60, 52, 0.97);
+  padding: 0.8rem 0;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 2rem;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 60px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+.logo span {
+  color: var(--secondary);
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 2.5rem;
+}
+
+.nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 400;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  position: relative;
+  padding-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: var(--secondary);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateX(-50%);
+  border-radius: 2px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  opacity: 1;
+  color: var(--secondary);
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  width: 60%;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 0.3rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.3rem;
+  border-radius: 30px;
+}
+
+.lang-switcher button {
+  background: none;
+  border: none;
+  color: var(--white);
+  cursor: pointer;
+  font-size: 0.75rem;
+  opacity: 0.45;
+  padding: 0.35rem 0.6rem;
+  border-radius: 20px;
+  transition: all 0.25s ease;
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.lang-switcher button:hover {
+  opacity: 0.8;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.lang-switcher button.active {
+  opacity: 1;
+  font-weight: 600;
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--secondary);
+}
+
+/* Hero Section */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseDown {
+
+  0%,
+  100% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 0.6;
+  }
+
+  50% {
+    transform: translateX(-50%) translateY(8px);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% center;
+  }
+
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background-size: cover;
+  background-position: center;
+
+  color: var(--white);
+  position: relative;
+  padding: 0 2rem;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+      rgba(26, 60, 52, 0.55) 0%,
+      rgba(0, 0, 0, 0.15) 40%,
+      rgba(0, 0, 0, 0.25) 70%,
+      rgba(26, 60, 52, 0.7) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero-content h1 {
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+  animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.hero-content h1 span {
+  color: var(--secondary);
+  font-style: italic;
+  display: inline-block;
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  max-width: 550px;
+  margin: 0 auto 3rem;
+  opacity: 0.85;
+  animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+  line-height: 1.7;
+  font-weight: 300;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero-btns {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  animation: heroFadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.8s both;
+}
+
+/* Scroll indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  animation: pulseDown 2s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+.hero-scroll-indicator span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-weight: 300;
+}
+
+.hero-scroll-indicator svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--white);
+  color: var(--primary);
+  border: none;
+  padding: 0.8rem 1.8rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.9rem;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.15);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, var(--secondary), #E8C547);
+  color: var(--primary);
+  text-decoration: none;
+  padding: 1.1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  font-family: 'Outfit', sans-serif;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+}
+
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s ease-in-out infinite;
+  border-radius: 50px;
+}
+
+.btn-gold:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 12px 35px rgba(212, 175, 55, 0.4);
+}
+
+.btn-outline {
+  border: 1.5px solid rgba(255, 255, 255, 0.5);
+  color: var(--white);
+  background: rgba(255, 255, 255, 0.05);
+  text-decoration: none;
+  padding: 1.1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 500;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  font-family: 'Outfit', sans-serif;
+  backdrop-filter: blur(5px);
+}
+
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.15);
+}
+
+/* Tours Section */
+.tours-section {
+  padding: 8rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.subtitle {
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.section-header h2 {
+  font-size: 3rem;
+  margin-top: 0.5rem;
+}
+
+.tours-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+}
+
+.tour-card {
+  height: 500px;
+  border-radius: 24px;
+  position: relative;
+  overflow: hidden;
+  background-image: var(--bg-url);
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  color: var(--white);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.tour-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  z-index: 1;
+}
+
+.tour-card:hover {
+  transform: scale(1.02);
+}
+
+.tour-badge {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: var(--secondary);
+  color: var(--primary);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.tour-info {
+  position: relative;
+  z-index: 2;
+}
+
+.tour-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.tour-info p {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-bottom: 1rem;
+}
+
+.tour-meta {
+  display: flex;
+  gap: 1rem;
+  font-size: 0.85rem;
+  opacity: 0.6;
+}
+
+/* Booking CTA */
+.booking-cta {
+  padding: 4rem 2rem;
+  background: var(--bg-light);
+}
+
+.cta-card {
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--primary);
+  padding: 4rem;
+  border-radius: 32px;
+  color: var(--white);
+  text-align: center;
+}
+
+.cta-form {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+}
+
+.cta-form input {
+  padding: 1rem 1.5rem;
+  border-radius: 50px;
+  border: none;
+  width: 250px;
+}
+
+/* Footer */
+.footer {
+  background: #111;
+  color: #888;
+  padding: 6rem 2rem 2rem;
+}
+
+.footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 4rem;
+  padding-bottom: 4rem;
+  border-bottom: 1px solid #222;
+}
+
+.footer h4 {
+  color: var(--white);
+  margin-bottom: 1.5rem;
+}
+
+.footer ul {
+  list-style: none;
+}
+
+.footer ul a {
+  color: #888;
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.footer ul a:hover {
+  color: var(--secondary);
+}
+
+.footer-bottom {
+  text-align: center;
+  padding-top: 2rem;
+  font-size: 0.85rem;
+}
+
+/* About Section */
+.about-section {
+  padding: 8rem 2rem;
+  background: var(--white);
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.about-text h2 {
+  font-size: 3rem;
+  margin: 1rem 0 2rem;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  color: var(--text-light);
+  margin-bottom: 2rem;
+}
+
+.features-list {
+  list-style: none;
+}
+
+.features-list li {
+  margin-bottom: 1rem;
+  font-weight: 600;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.about-image img {
+  width: 100%;
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+
+.messenger-icons {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 2rem;
+  opacity: 0.8;
+}
+
+.messenger-icons span {
+  font-size: 0.9rem;
+  border: 1px solid var(--glass-border);
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+}
+
+/* Blog Section */
+.blog-section {
+  padding: 8rem 2rem;
+  background: var(--bg-light);
+}
+
+.blog-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.blog-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+}
+
+.blog-card:hover {
+  transform: translateY(-10px);
+}
+
+.blog-img {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.blog-content {
+  padding: 2rem;
+}
+
+.blog-tag {
+  color: var(--secondary);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
+
+.blog-content h3 {
+  margin: 1rem 0;
+  font-size: 1.4rem;
+}
+
+.blog-content p {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+.read-more {
+  text-decoration: none;
+  color: var(--primary);
+  font-weight: 700;
+  transition: var(--transition);
+}
+
+/* Reviews Section */
+.reviews-section {
+  padding: 8rem 2rem;
+  background: var(--white);
+  text-align: center;
+}
+
+.reviews-grid {
+  max-width: 1200px;
+  margin: 4rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.review-card {
+  background: var(--bg-light);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  position: relative;
+  transition: var(--transition);
+}
+
+.review-text {
+  font-style: italic;
+  margin-bottom: 2rem;
+  color: var(--text-light);
+}
+
+.review-author {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+/* Tour Detail Page */
+.tour-header {
+  height: 60vh;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  text-align: center;
+}
+
+.tour-header::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.tour-header-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 2rem;
+}
+
+.tour-header h1 {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  font-family: 'Playfair Display', serif;
+}
+
+.tour-content-container {
+  max-width: 1000px;
+  margin: -4rem auto 4rem;
+  background: white;
+  border-radius: 20px;
+  padding: 3rem;
+  position: relative;
+  z-index: 10;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 3rem;
+}
+
+.tour-sidebar {
+  background: #f9f9f9;
+  padding: 2rem;
+  border-radius: 12px;
+  height: fit-content;
+  position: sticky;
+  top: 100px;
+}
+
+.tour-price {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+.tour-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+/* Timeline */
+.timeline {
+  border-left: 2px solid var(--secondary);
+  padding-left: 2rem;
+  margin: 2rem 0;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.6rem;
+  top: 0.3rem;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: var(--secondary);
+  border-radius: 50%;
+  border: 3px solid white;
+  box-shadow: 0 0 0 1px var(--secondary);
+}
+
+.timeline-time {
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+/* About Page Values */
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.value-card {
+  text-align: center;
+  padding: 2rem;
+  background: #f8fff9;
+  border-radius: 16px;
+  border: 1px solid #e0eacc;
+}
+
+.value-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Page content offset for fixed navbar */
+.page-content {
+  padding-top: 100px;
+}
+
+/* Hamburger Menu (hidden on desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  z-index: 10;
+}
+
+.hamburger span {
+  width: 22px;
+  height: 2px;
+  background: var(--white);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+  transform-origin: center;
+}
+
+.hamburger.open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.open span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* Mobile Menu Panel (hidden on desktop) */
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: var(--primary);
+  padding: 0 2rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-menu.open {
+  max-height: 500px;
+  padding: 1.5rem 2rem 2rem;
+}
+
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.mobile-nav-links a {
+  color: var(--white);
+  text-decoration: none;
+  font-size: 1.1rem;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+  display: block;
+  opacity: 0.8;
+}
+
+.mobile-nav-links a:hover,
+.mobile-nav-links a.active {
+  background: rgba(255, 255, 255, 0.1);
+  opacity: 1;
+  color: var(--secondary);
+}
+
+.mobile-lang {
+  padding: 1rem 0;
+  display: flex;
+  justify-content: center;
+}
+
+.desktop-only {
+  display: inline-flex;
+}
+
+/* ===== TABLET (769px – 1024px) ===== */
+@media (max-width: 1024px) {
+  .tours-section {
+    padding: 5rem 2rem;
+  }
+
+  .tours-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-container {
+    gap: 3rem;
+  }
+
+  .section-header h2,
+  .about-text h2 {
+    font-size: 2.5rem;
+  }
+
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reviews-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .tour-content-container {
+    max-width: 95%;
+    padding: 2.5rem;
+    gap: 2rem;
+  }
+
+  .cta-card {
+    padding: 3rem 2rem;
+  }
+}
+
+/* ===== LARGE MOBILE / SMALL TABLET (max 768px) ===== */
+@media (max-width: 768px) {
+
+  /* Show hamburger, hide desktop items */
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links,
+  .nav-container>.lang-switcher,
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-menu {
+    display: flex;
+  }
+
+  .nav-container {
+    padding: 0.5rem 1.2rem;
+  }
+
+  /* Hero */
+  .hero {
+    padding: 0 1.5rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(2.2rem, 8vw, 3.5rem);
+  }
+
+  .hero-content p {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .hero-btns {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .hero-btns .btn-gold,
+  .hero-btns .btn-outline {
+    width: 100%;
+    max-width: 280px;
+    text-align: center;
+    padding: 1rem 2rem;
+  }
+
+  .hero-scroll-indicator {
+    bottom: 1.5rem;
+  }
+
+  /* Sections */
+  .tours-section,
+  .about-section,
+  .blog-section,
+  .reviews-section {
+    padding: 4rem 1.5rem;
+  }
+
+  .section-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .section-header h2 {
+    font-size: 2rem;
+  }
+
+  .tours-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tour-card {
+    height: 400px;
+  }
+
+  /* About */
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .about-text h2 {
+    font-size: 2rem;
+    margin: 0.5rem 0 1.5rem;
+  }
+
+  .about-image img {
+    border-radius: 20px;
+  }
+
+  /* Blog */
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Reviews */
+  .reviews-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* CTA */
+  .booking-cta {
+    padding: 3rem 1rem;
+  }
+
+  .cta-card {
+    padding: 2.5rem 1.5rem;
+    border-radius: 20px;
+  }
+
+  .cta-card h2 {
+    font-size: 1.8rem;
+  }
+
+  .cta-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-form input {
+    width: 100%;
+  }
+
+  /* Tour Detail */
+  .tour-header {
+    height: 50vh;
+  }
+
+  .tour-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .tour-content-container {
+    grid-template-columns: 1fr;
+    margin: -2rem 1rem 2rem;
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+  }
+
+  .tour-sidebar {
+    position: static;
+  }
+
+  /* Values */
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Footer */
+  .footer {
+    padding: 3rem 1.5rem 2rem;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Page content */
+  .page-content {
+    padding-top: 80px;
+  }
+}
+
+/* ===== SMALL MOBILE (max 480px) ===== */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0.8rem 0;
+  }
+
+  .nav-container {
+    padding: 0.4rem 1rem;
+    border-radius: 40px;
+    margin: 0 0.5rem;
+  }
+
+  .logo {
+    font-size: 1.1rem;
+  }
+
+  .hero-content h1 {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+  }
+
+  .hero-content p {
+    font-size: 0.9rem;
+  }
+
+  .hero-btns .btn-gold,
+  .hero-btns .btn-outline {
+    padding: 0.9rem 1.5rem;
+    font-size: 0.9rem;
+  }
+
+  .tour-card {
+    height: 350px;
+  }
+
+  .tour-info h3 {
+    font-size: 1.4rem;
+  }
+
+  .tour-header h1 {
+    font-size: 2rem;
+  }
+
+  .tour-content-container {
+    margin: -1.5rem 0.5rem 2rem;
+    padding: 1.5rem 1rem;
+    border-radius: 12px;
+  }
+
+  .tour-price {
+    font-size: 2rem;
+  }
+
+  .cta-card {
+    padding: 2rem 1rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.7rem;
+  }
+
+  .about-text h2 {
+    font-size: 1.7rem;
+  }
+
+  .messenger-icons {
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+}
